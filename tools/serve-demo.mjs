@@ -27,8 +27,8 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(0, () => {
-  const url = `http://localhost:${server.address().port}`;
+server.listen(0, "127.0.0.1", () => {
+  const url = `http://127.0.0.1:${server.address().port}`;
   console.log(`Demo server running at ${url}`);
   console.log("Press Ctrl+C to stop\n");
 
