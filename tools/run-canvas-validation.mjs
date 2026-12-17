@@ -58,7 +58,7 @@ function startServer() {
         res.end("Not found");
       }
     });
-    server.listen(0, () => ok(server));
+    server.listen(0, "127.0.0.1", () => ok(server));
   });
 }
 
@@ -111,7 +111,7 @@ async function main() {
   }, canvasChunks);
 
   await page.goto(
-    `http://localhost:${port}/tools/validate-canvas.html`,
+    `http://127.0.0.1:${port}/tools/validate-canvas.html`,
   );
   await page.waitForFunction(
     () => window.__VALIDATION_RESULT__ !== undefined,

@@ -22,7 +22,7 @@ function startServer() {
         res.end("Not found");
       }
     });
-    server.listen(0, () => ok(server));
+    server.listen(0, "127.0.0.1", () => ok(server));
   });
 }
 
@@ -33,7 +33,7 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   page.on("pageerror", (err) => console.error("PAGE ERROR:", err.message));
   page.on("console", (msg) => { if (msg.type() === "error") console.error("CONSOLE ERROR:", msg.text()); });
-  await page.goto(`http://localhost:${port}/tools/demo-tables.html`);
+  await page.goto(`http://127.0.0.1:${port}/tools/demo-tables.html`);
   await page.waitForFunction(() => window.__DEMO_METRICS__ !== undefined, null, { timeout: 10000 });
 
   const metrics = await page.evaluate(() => window.__DEMO_METRICS__);
